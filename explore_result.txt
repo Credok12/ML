@@ -1,0 +1,43 @@
+SHAPE: (25480, 12)
+ROWS: 25480
+COLS: 12
+
+COLONNES:
+  - case_id | dtype=object | uniques=25480
+  - continent | dtype=object | uniques=6
+  - education_of_employee | dtype=object | uniques=4
+  - has_job_experience | dtype=object | uniques=2
+  - requires_job_training | dtype=object | uniques=2
+  - no_of_employees | dtype=int64 | uniques=7105
+  - yr_of_estab | dtype=int64 | uniques=199
+  - region_of_employment | dtype=object | uniques=5
+  - prevailing_wage | dtype=float64 | uniques=25454
+  - unit_of_wage | dtype=object | uniques=4
+  - full_time_position | dtype=object | uniques=2
+  - case_status | dtype=object | uniques=2
+
+TARGET (case_status):
+  Certified: 17018 (66.8%)
+  Denied: 8462 (33.2%)
+
+VALEURS MANQUANTES:
+  Aucune
+
+VARIABLES CATEGORIELLES:
+  continent: ['Asia', 'Africa', 'North America', 'Europe', 'South America', 'Oceania']
+  education_of_employee: ['High School', "Master's", "Bachelor's", 'Doctorate']
+  has_job_experience: ['N', 'Y']
+  requires_job_training: ['N', 'Y']
+  region_of_employment: ['West', 'Northeast', 'South', 'Midwest', 'Island']
+  unit_of_wage: ['Hour', 'Year', 'Week', 'Month']
+  full_time_position: ['Y', 'N']
+
+VARIABLES NUMERIQUES:
+  no_of_employees: min=-26, max=602069, mean=5667.04
+  yr_of_estab: min=1800, max=2016, mean=1979.41
+  prevailing_wage: min=2.1367, max=319210.27, mean=74455.81
+
+X apres get_dummies (colonnes):
+  X.shape = (25480, 25500)
+  nb cols = 25500
+  colonnes (sans case_id): ['no_of_employees', 'yr_of_estab', 'prevailing_wage', 'continent_Asia', 'continent_Europe', 'continent_North America', 'continent_Oceania', 'continent_South America', 'education_of_employee_Doctorate', 'education_of_employee_High School', "education_of_employee_Master's", 'has_job_experience_Y', 'requires_job_training_Y', 'region_of_employment_Midwest', 'region_of_employment_Northeast', 'region_of_employment_South', 'region_of_employment_West', 'unit_of_wage_Month', 'unit_of_wage_Week', 'unit_of_wage_Year', 'full_time_position_Y']
